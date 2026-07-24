@@ -24,7 +24,7 @@ export default function AdminUsuarios() {
         throw new Error(err?.message || 'Error cargando usuarios');
       }
       const data = await res.json();
-      setRows(Array.isArray(data) ? data : []);
+      setRows(Array.isArray(data?.data) ? data.data : []);
     } catch (e) {
       setMsg(e.message);
       setRows([]);

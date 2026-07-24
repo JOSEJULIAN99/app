@@ -1,6 +1,7 @@
 // C:\Users\Jose-Julian\Desktop\wombo\web\src\pages\envio\fase1\Pedido.jsx
 import { useEffect, useMemo, useState } from 'react';
 import { API_BASE } from '../../../config.js';
+import { fetchWithUser } from '../../../utils/user.js';
 import { KEYS, loadLocal, saveLocal } from '../../../utils/storage.js';
 import { fmtPEN, round2, toNumber } from '../../../utils/money.js';
 import { Link, useNavigate } from 'react-router-dom';
@@ -41,7 +42,7 @@ export default function Pedido() {
     (async () => {
       try {
         const url = `${API_BASE}/api/productos?activos=true&favoritos=${favoritosOnly}&_=${Date.now()}`;
-        const res = await fetch(url, {
+        const res = await fetchWithUser(url, {
           headers: { 'Cache-Control': 'no-cache', Accept: 'application/json' },
           signal: controller.signal,
         });

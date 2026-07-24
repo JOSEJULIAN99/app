@@ -2,6 +2,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { API_BASE } from '../../../config.js';
+import { fetchWithUser } from '../../../utils/user.js';
 import { KEYS, loadLocal, saveLocal } from '../../../utils/storage.js';
 import { fmtPEN, round2, toNumber } from '../../../utils/money.js';
 
@@ -15,7 +16,7 @@ export default function Abono() {
   const abonoSaved = loadLocal(KEYS.FASE1_ABONO, { abono: 0 });
 
   // === Sesión para obtener usuario_id / usuario ===
-  const session = loadLocal(KEYS.SESSION, null); // { user_id: <uuid>, username: 'jose', ... }
+  // (la identidad del usuario la resuelve el backend con el token JWT)
 
   // === Estado local ===
   const [abono, setAbono] = useState(() => toNumber(abonoSaved.abono || 0));
@@ -143,28 +144,12 @@ export default function Abono() {
           },
         },
         abono: toNumber(abono || 0),
-
-        // compat con backend attachActor
-        usuario_id: session?.user_id || null,   // UUID directo (si existe)
-        usuario: session?.username || null,     // fallback por handle
-
-        // compat legado
-        usuario_crea: String(localStorage.getItem('wombo_usuario') || 'JOSE')
-          .toUpperCase()
-          .trim(),
       };
 
-      // headers opcionales de identidad
-      const headers = {
-        'Content-Type': 'application/json',
-        Accept: 'application/json',
-      };
-      if (session?.user_id) headers['x-usuario-id'] = session.user_id;
-      if (session?.username) headers['x-usuario'] = session.username;
-
-      const res = await fetch(`${API_BASE}/api/pedidos`, {
+      // El backend identifica al usuario por el token JWT (no por headers).
+      const res = await fetchWithUser(`${API_BASE}/api/pedidos`, {
         method: 'POST',
-        headers,
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
         body: JSON.stringify(body),
       });
 

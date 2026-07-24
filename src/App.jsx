@@ -29,6 +29,13 @@ import AdminLayout from './pages/admin/AdminLayout.jsx';
 import AdminDashboard from './pages/admin/AdminDashboard.jsx';
 import AdminUsuarios from './pages/admin/AdminUsuarios.jsx';
 import AdminAgencias from './pages/admin/AdminAgencias.jsx';
+import VentasDiarias from './pages/admin/VentasDiarias.jsx';
+import ResumenMensual from './pages/admin/ResumenMensual.jsx';
+import Rankings from './pages/admin/Rankings.jsx';
+import Actividad from './pages/admin/Actividad.jsx';
+import PedidosDia from './pages/admin/PedidosDia.jsx';
+import GestionProductos from './pages/admin/GestionProductos.jsx';
+import Finanzas from './pages/admin/Finanzas.jsx';
 
 import { getSession } from './utils/user.js';
 
@@ -67,16 +74,19 @@ function RequireAuth({ children }) {
   return children;
 }
 
-function RequireAdmin() {
+function RequireAdmin({ children }) {
   const ses = getSession();
-  if (!ses || ses.rol !== 'ADMIN') {
+  if (!ses || !ses.usuario) {
+    return <Navigate to="/login" replace />;
+  }
+  if (ses.rol !== 'ADMIN') {
     return (
       <main className="container">
-        <div className="card">Acceso denegado. Solo ADMIN.</div>
+        <div className="card notice danger">Acceso denegado. Solo ADMIN.</div>
       </main>
     );
   }
-  return <Outlet />;
+  return children;
 }
 
 export default function App() {
@@ -149,7 +159,14 @@ export default function App() {
             </RequireAuth>
           }
         />
-        <Route path="/envio/fase2/editar/:id" element={<EditarPedido />} />
+        <Route
+          path="/envio/fase2/editar/:id"
+          element={
+            <RequireAuth>
+              <EditarPedido />
+            </RequireAuth>
+          }
+        />
         <Route
           path="/envio/fase2/imprimir/:id"
           element={
@@ -190,6 +207,13 @@ export default function App() {
         >
           
           <Route index element={<AdminDashboard />} />
+          <Route path="ventas-diarias" element={<VentasDiarias />} />
+          <Route path="mensual" element={<ResumenMensual />} />
+          <Route path="rankings" element={<Rankings />} />
+          <Route path="pedidos" element={<PedidosDia />} />
+          <Route path="actividad" element={<Actividad />} />
+          <Route path="productos" element={<GestionProductos />} />
+          <Route path="finanzas" element={<Finanzas />} />
           <Route path="usuarios" element={<AdminUsuarios />} />
           <Route path="agencias" element={<AdminAgencias />} />
         </Route>
@@ -201,11 +225,6 @@ export default function App() {
   );
   
 }
-if ('serviceWorker' in navigator) {
-  window.addEventListener('load', () => {
-    navigator.serviceWorker.register('/sw.js')
-      .then(() => console.log('✅ Service Worker registrado'))
-      .catch(err => console.error('❌ Error registrando SW', err));
-  });
-}
+// El registro del Service Worker lo maneja vite-plugin-pwa (registerType: autoUpdate).
+// Se eliminó el registro manual de /sw.js para evitar dos SW en conflicto.
 

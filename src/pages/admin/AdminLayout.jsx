@@ -29,31 +29,25 @@ export default function AdminLayout() {
     location.pathname === path ||
     location.pathname.startsWith(path + '/');
 
+  const exact = location.pathname === '/admin';
+
   return (
     <main className="container">
-      <h1>Admin</h1>
-      <nav className="actions-row" style={{ marginBottom: 12 }}>
-        <Link
-          className="btn"
-          style={isActive('/admin') ? { background: 'var(--primary)', color: '#fff' } : {}}
-          to="/admin"
-        >
-          Dashboard
-        </Link>
-        <Link
-          className="btn"
-          style={isActive('/admin/usuarios') ? { background: 'var(--primary)', color: '#fff' } : {}}
-          to="/admin/usuarios"
-        >
-          Usuarios
-        </Link>
-        <Link
-          className="btn"
-          style={isActive('/admin/agencias') ? { background: 'var(--primary)', color: '#fff' } : {}}
-          to="/admin/agencias"
-        >
-          Agencias Shalom
-        </Link>
+      <div className="section-title">
+        <h1 style={{ margin: 0 }}>Panel de administración</h1>
+        <span className="section-sub">Hola, {sess.usuario}</span>
+      </div>
+      <nav className="admin-subnav">
+        <Link className={exact ? 'active' : ''} to="/admin">Dashboard</Link>
+        <Link className={isActive('/admin/ventas-diarias') ? 'active' : ''} to="/admin/ventas-diarias">Ventas/día</Link>
+        <Link className={isActive('/admin/mensual') ? 'active' : ''} to="/admin/mensual">Mensual</Link>
+        <Link className={isActive('/admin/rankings') ? 'active' : ''} to="/admin/rankings">Rankings</Link>
+        <Link className={isActive('/admin/pedidos') ? 'active' : ''} to="/admin/pedidos">Pedidos/día</Link>
+        <Link className={isActive('/admin/actividad') ? 'active' : ''} to="/admin/actividad">Actividad</Link>
+        <Link className={isActive('/admin/productos') ? 'active' : ''} to="/admin/productos">Productos</Link>
+        <Link className={isActive('/admin/finanzas') ? 'active' : ''} to="/admin/finanzas">Finanzas</Link>
+        <Link className={isActive('/admin/usuarios') ? 'active' : ''} to="/admin/usuarios">Usuarios</Link>
+        <Link className={isActive('/admin/agencias') ? 'active' : ''} to="/admin/agencias">Agencias</Link>
       </nav>
 
       <Outlet />

@@ -2,6 +2,7 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { API_BASE } from '../../../config.js';
+import { fetchWithUser } from '../../../utils/user.js';
 
 // =========================
 // CONFIG BÁSICA
@@ -47,7 +48,7 @@ export default function Imprimir() {
       setLoading(true);
       setMsg('');
       try {
-        const res = await fetch(`${API_BASE}/api/pedidos/${id}`, {
+        const res = await fetchWithUser(`${API_BASE}/api/pedidos/${id}`, {
           headers: { Accept: 'application/json' },
         });
         if (!res.ok) {
@@ -192,11 +193,15 @@ export default function Imprimir() {
       {/* Contenido imprimible: se ajusta con zoom calculado */}
       <main
         ref={rootRef}
-        className="container"
+        className="container print-sheet"
         style={{
           maxWidth: 920,
           margin: '0 auto',
           zoom: printZoom, // evita hoja extra en blanco
+          background: '#ffffff',
+          color: '#111827',
+          padding: 16,
+          borderRadius: 12,
         }}
       >
         {/* ============== PARTE SUPERIOR (centrada) ============== */}
@@ -452,6 +457,7 @@ export default function Imprimir() {
         {/* Pie (ID de guía) */}
         <footer style={{ textAlign: 'center', color: '#6b7280', marginTop: 8 }}>
           Guía / Comprobante interno · #{p.id}
+          {p.creado_en && ` · ${new Date(p.creado_en).toLocaleDateString('es-PE', { day: '2-digit', month: '2-digit', year: 'numeric' })}`}
         </footer>
 
         {/* BOTONES (solo pantalla) */}

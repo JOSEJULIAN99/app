@@ -2,7 +2,6 @@
 import { useEffect, useState } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
 import { login, getSession } from '../utils/user.js';
-import { KEYS, saveLocal } from '../utils/storage.js'; // ⬅️ añadimos esto
 
 export default function Login() {
   const nav = useNavigate();
@@ -17,10 +16,13 @@ export default function Login() {
   const [msg, setMsg] = useState('');
   const [loading, setLoading] = useState(false);
 
+  // destino según rol
+  const destinoPorRol = (rol) => (String(rol).toUpperCase() === 'ADMIN' ? '/admin' : '/envio');
+
   // si YA está logueado, no tiene sentido mostrar login
   useEffect(() => {
     if (sess?.usuario) {
-      nav('/admin', { replace: true });
+      nav(destinoPorRol(sess.rol), { replace: true });
     }
   }, [sess, nav]);
 
@@ -36,18 +38,12 @@ export default function Login() {
         throw new Error('Complete usuario y clave.');
       }
 
-      // ⬇️ login retorna { ...data, usuario, rol, id? }
+      // login guarda token + usuario + rol en localStorage (utils/user.js)
       const res = await login(u, p);
 
-      // ⬇️ Persistimos la sesión que otros componentes leen (ej. Abono.jsx)
-      //    username: el handle visible; user_id: si el backend lo devuelve
-      saveLocal(KEYS.SESSION, {
-        user_id: res.id || null,
-        username: res.usuario || u,
-      });
-
-      // si vino de una ruta protegida vuelve ahí; si no, a /admin
-      nav(from, { replace: true });
+      // si vino de una ruta protegida vuelve ahí; si no, según su rol
+      const dest = from && from !== '/' ? from : destinoPorRol(res.rol);
+      nav(dest, { replace: true });
     } catch (e) {
       setMsg(e.message);
     } finally {
