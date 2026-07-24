@@ -193,11 +193,15 @@ export default function Imprimir() {
       {/* Contenido imprimible: se ajusta con zoom calculado */}
       <main
         ref={rootRef}
-        className="container"
+        className="container print-sheet"
         style={{
           maxWidth: 920,
           margin: '0 auto',
           zoom: printZoom, // evita hoja extra en blanco
+          background: '#ffffff',
+          color: '#111827',
+          padding: 16,
+          borderRadius: 12,
         }}
       >
         {/* ============== PARTE SUPERIOR (centrada) ============== */}
@@ -453,6 +457,7 @@ export default function Imprimir() {
         {/* Pie (ID de guía) */}
         <footer style={{ textAlign: 'center', color: '#6b7280', marginTop: 8 }}>
           Guía / Comprobante interno · #{p.id}
+          {p.creado_en && ` · ${new Date(p.creado_en).toLocaleDateString('es-PE', { day: '2-digit', month: '2-digit', year: 'numeric' })}`}
         </footer>
 
         {/* BOTONES (solo pantalla) */}

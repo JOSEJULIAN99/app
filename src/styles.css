@@ -832,3 +832,9 @@ body { background:
   .bars { height:130px; }
   h1 { font-size:1.4rem; }
 }
+
+/* Stepper de cantidad (edición de productos) */
+.qty-stepper { display:flex; align-items:center; gap:4px; justify-content:center; }
+.qty-stepper input { width:58px; text-align:center; padding:6px 4px; }
+.qty-stepper .btn-icon { width:30px; height:30px; font-size:18px; flex-shrink:0; }
+.btn.small.danger { min-width:auto; }
