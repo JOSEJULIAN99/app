@@ -84,3 +84,11 @@ export async function fetchWithUser(url, options = {}) {
   }
   return res;
 }
+
+// Helper GET que devuelve directamente el payload `data` del backend.
+export async function apiGet(path) {
+  const res = await fetchWithUser(`${API_BASE}${path}`);
+  const json = await res.json().catch(() => ({}));
+  if (!res.ok) throw new Error(json?.message || 'Error de red');
+  return json.data;
+}

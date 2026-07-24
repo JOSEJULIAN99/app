@@ -39,8 +39,11 @@ export default function AdminLayout() {
       </div>
       <nav className="admin-subnav">
         <Link className={exact ? 'active' : ''} to="/admin">Dashboard</Link>
+        <Link className={isActive('/admin/ventas-diarias') ? 'active' : ''} to="/admin/ventas-diarias">Ventas/día</Link>
+        <Link className={isActive('/admin/mensual') ? 'active' : ''} to="/admin/mensual">Mensual</Link>
+        <Link className={isActive('/admin/rankings') ? 'active' : ''} to="/admin/rankings">Rankings</Link>
         <Link className={isActive('/admin/usuarios') ? 'active' : ''} to="/admin/usuarios">Usuarios</Link>
-        <Link className={isActive('/admin/agencias') ? 'active' : ''} to="/admin/agencias">Agencias Shalom</Link>
+        <Link className={isActive('/admin/agencias') ? 'active' : ''} to="/admin/agencias">Agencias</Link>
       </nav>
 
       <Outlet />

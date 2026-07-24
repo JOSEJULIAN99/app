@@ -29,6 +29,9 @@ import AdminLayout from './pages/admin/AdminLayout.jsx';
 import AdminDashboard from './pages/admin/AdminDashboard.jsx';
 import AdminUsuarios from './pages/admin/AdminUsuarios.jsx';
 import AdminAgencias from './pages/admin/AdminAgencias.jsx';
+import VentasDiarias from './pages/admin/VentasDiarias.jsx';
+import ResumenMensual from './pages/admin/ResumenMensual.jsx';
+import Rankings from './pages/admin/Rankings.jsx';
 
 import { getSession } from './utils/user.js';
 
@@ -67,16 +70,19 @@ function RequireAuth({ children }) {
   return children;
 }
 
-function RequireAdmin() {
+function RequireAdmin({ children }) {
   const ses = getSession();
-  if (!ses || ses.rol !== 'ADMIN') {
+  if (!ses || !ses.usuario) {
+    return <Navigate to="/login" replace />;
+  }
+  if (ses.rol !== 'ADMIN') {
     return (
       <main className="container">
-        <div className="card">Acceso denegado. Solo ADMIN.</div>
+        <div className="card notice danger">Acceso denegado. Solo ADMIN.</div>
       </main>
     );
   }
-  return <Outlet />;
+  return children;
 }
 
 export default function App() {
@@ -197,6 +203,9 @@ export default function App() {
         >
           
           <Route index element={<AdminDashboard />} />
+          <Route path="ventas-diarias" element={<VentasDiarias />} />
+          <Route path="mensual" element={<ResumenMensual />} />
+          <Route path="rankings" element={<Rankings />} />
           <Route path="usuarios" element={<AdminUsuarios />} />
           <Route path="agencias" element={<AdminAgencias />} />
         </Route>

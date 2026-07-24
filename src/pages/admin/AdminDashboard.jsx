@@ -1,6 +1,8 @@
 import { useEffect, useMemo, useState, useCallback } from 'react';
+import { Link } from 'react-router-dom';
 import { API_BASE } from '../../config.js';
 import { fetchWithUser } from '../../utils/user.js';
+import { VentasPorDia } from './charts.jsx';
 
 const MESES = ['Ene','Feb','Mar','Abr','May','Jun','Jul','Ago','Sep','Oct','Nov','Dic'];
 const fmtS = (n) => 'S/ ' + Number(n || 0).toLocaleString('es-PE', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
@@ -131,7 +133,7 @@ export default function AdminDashboard() {
 
         <div className="card">
           <div className="section-title">
-            <h3>📈 Ingresos por mes</h3>
+            <Link to="/admin/mensual" style={{ textDecoration: 'none', color: 'inherit' }}><h3 style={{ margin: 0 }}>📈 Ingresos por mes</h3></Link>
             {deltaIngresos != null && (
               <span className={`stat-delta ${deltaIngresos >= 0 ? 'up' : 'down'}`}>
                 {deltaIngresos >= 0 ? '▲' : '▼'} {Math.abs(deltaIngresos).toFixed(1)}% vs mes anterior
@@ -142,16 +144,29 @@ export default function AdminDashboard() {
         </div>
       </section>
 
-      {/* Calendario heatmap */}
+      {/* Ventas por día (barras + tendencia) */}
       <section className="card">
         <div className="section-title">
-          <h3>🗓️ Actividad diaria (últimas 16 semanas)</h3>
-          <span className="section-sub">pedidos registrados por día</span>
+          <h3>📅 Ventas por día (últimos 30 días)</h3>
+          <Link className="section-sub" to="/admin/ventas-diarias" style={{ textDecoration: 'none' }}>Ver detalle →</Link>
+        </div>
+        <VentasPorDia serie={serie} dias={30} metric="ingresos" altura={200} />
+      </section>
+
+      {/* Mapa de calor (otra forma de verlo) */}
+      <section className="card">
+        <div className="section-title">
+          <h3>🗓️ Mapa de actividad (16 semanas)</h3>
+          <span className="section-sub">intensidad de pedidos por día</span>
         </div>
         <Heatmap serie={serie} />
       </section>
 
       {/* Tops */}
+      <div className="section-title">
+        <h3 style={{ margin: 0 }}>🏆 Rankings</h3>
+        <Link className="section-sub" to="/admin/rankings" style={{ textDecoration: 'none' }}>Ver todos →</Link>
+      </div>
       <section className="grid" style={{ gridTemplateColumns: 'repeat(auto-fit,minmax(260px,1fr))' }}>
         <TopCard title="🏙️ Ciudades con más envíos"
           items={ciudades.map((x) => ({ left: `${x.prov}`, sub: x.dpto, right: `${num(x.pedidos)} env.` }))} />
