@@ -38,7 +38,7 @@ export default function AdminAgencias() {
         throw new Error(err?.message || 'Error cargando agencias');
       }
       const data = await res.json();
-      setRows(Array.isArray(data) ? data : []);
+      setRows(Array.isArray(data?.data) ? data.data : (Array.isArray(data) ? data : []));
     } catch (e) {
       setRows([]);
       setMsg(e.message);
@@ -46,6 +46,24 @@ export default function AdminAgencias() {
       setLoading(false);
     }
   }, [filters]);
+
+  const [syncing, setSyncing] = useState(false);
+  async function sincronizar() {
+    if (!confirm('¿Sincronizar el directorio oficial de agencias Shalom? Reemplaza las agencias importadas (no toca las que agregaste manualmente).')) return;
+    setSyncing(true);
+    setMsg('');
+    try {
+      const res = await fetchWithUser(`${API_BASE}/api/admin/agencias/sync`, { method: 'POST' });
+      const data = await safeJson(res);
+      if (!res.ok) throw new Error(data?.message || 'No se pudo sincronizar');
+      setMsg(`✅ ${data.total} agencias de Shalom sincronizadas.`);
+      await load();
+    } catch (e) {
+      setMsg(e.message);
+    } finally {
+      setSyncing(false);
+    }
+  }
 
   useEffect(() => {
     load();
@@ -55,7 +73,12 @@ export default function AdminAgencias() {
     <>
       {/* filtros */}
       <section className="card">
-        <h2 style={{ marginTop: 0 }}>Buscar agencias</h2>
+        <div className="section-title">
+          <h2 style={{ marginTop: 0 }}>Buscar agencias</h2>
+          <button className="btn primary" onClick={sincronizar} disabled={syncing} type="button">
+            {syncing ? 'Sincronizando…' : '🔄 Sincronizar Shalom'}
+          </button>
+        </div>
         <form
           className="grid"
           style={{ gridTemplateColumns: 'repeat(auto-fit,minmax(160px,1fr))' }}
