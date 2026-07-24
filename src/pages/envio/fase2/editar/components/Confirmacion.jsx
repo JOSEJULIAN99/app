@@ -13,7 +13,7 @@ export default function Confirmacion({ motivo, setMotivo, canSave, saving, onGua
         placeholder="Describe qué cambias y por qué…"
       />
       <div className="hint">
-        Se registrará el usuario de sesión (headers <code>x-usuario</code> / <code>x-usuario-id</code>) y un registro de tipo <strong>MODIFICACION</strong>.
+        Se registrará tu usuario (según la sesión) y quedará una entrada de tipo <strong>MODIFICACIÓN</strong> en el historial del pedido.
       </div>
 
       <div className="actions-row" style={{ marginTop: 10 }}>
