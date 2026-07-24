@@ -2,6 +2,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import { API_BASE } from '../../../../config.js';
+import { fetchWithUser } from '../../../../utils/user.js';
 import {
   TIPOS, DOCS,
   isDNI, isCE, isPhone, up, identityHeaders, safeJson,
@@ -63,7 +64,7 @@ export default function EditarPedido() {
       setLoading(true);
       setMsg('');
       try {
-        const res = await fetch(`${API_BASE}/api/pedidos/${id}`, {
+        const res = await fetchWithUser(`${API_BASE}/api/pedidos/${id}`, {
           headers: { Accept: 'application/json' },
           signal: controller.signal,
         });
@@ -172,7 +173,7 @@ export default function EditarPedido() {
       // 1) BD
       const qs = new URLSearchParams({ tipo_doc: docTipo, nro_doc: doc });
       const urlBD = `${API_BASE}/api/clientes/search?${qs.toString()}`;
-      const resBD = await fetch(urlBD, { headers: { Accept: 'application/json' } });
+      const resBD = await fetchWithUser(urlBD, { headers: { Accept: 'application/json' } });
 
       if (resBD.ok) {
         const json = await resBD.json();
@@ -187,7 +188,7 @@ export default function EditarPedido() {
       if (resBD.status === 404 && docTipo === 'DNI') {
         if (!isDNI(doc)) { setMsg('El DNI debe tener exactamente 8 dígitos.'); return; }
         const urlReniec = `${API_BASE}/api/reniec/dni?numero=${encodeURIComponent(doc)}`;
-        const resReniec = await fetch(urlReniec, { headers: { Accept: 'application/json' } });
+        const resReniec = await fetchWithUser(urlReniec, { headers: { Accept: 'application/json' } });
 
         if (resReniec.ok) {
           const jr = await resReniec.json();
@@ -320,7 +321,7 @@ export default function EditarPedido() {
         abono: Number(abono) || 0,
       };
 
-      const res = await fetch(`${API_BASE}/api/pedidos/${id}`, {
+      const res = await fetchWithUser(`${API_BASE}/api/pedidos/${id}`, {
         method: 'PATCH',
         headers: identityHeaders(),
         body: JSON.stringify(body),

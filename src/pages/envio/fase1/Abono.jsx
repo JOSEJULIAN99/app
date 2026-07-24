@@ -2,6 +2,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { API_BASE } from '../../../config.js';
+import { fetchWithUser } from '../../../utils/user.js';
 import { KEYS, loadLocal, saveLocal } from '../../../utils/storage.js';
 import { fmtPEN, round2, toNumber } from '../../../utils/money.js';
 
@@ -162,7 +163,7 @@ export default function Abono() {
       if (session?.user_id) headers['x-usuario-id'] = session.user_id;
       if (session?.username) headers['x-usuario'] = session.username;
 
-      const res = await fetch(`${API_BASE}/api/pedidos`, {
+      const res = await fetchWithUser(`${API_BASE}/api/pedidos`, {
         method: 'POST',
         headers,
         body: JSON.stringify(body),

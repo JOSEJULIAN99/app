@@ -2,6 +2,7 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { API_BASE } from '../../../config.js';
+import { fetchWithUser } from '../../../utils/user.js';
 
 // =========================
 // CONFIG BÁSICA
@@ -47,7 +48,7 @@ export default function Imprimir() {
       setLoading(true);
       setMsg('');
       try {
-        const res = await fetch(`${API_BASE}/api/pedidos/${id}`, {
+        const res = await fetchWithUser(`${API_BASE}/api/pedidos/${id}`, {
           headers: { Accept: 'application/json' },
         });
         if (!res.ok) {

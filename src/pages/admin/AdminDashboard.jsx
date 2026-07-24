@@ -33,8 +33,8 @@ export default function AdminDashboard() {
         const [kpisJson, topsJson] = await Promise.all([r1.json(), r2.json()]);
 
         if (!alive) return;
-        setKpis(kpisJson);
-        setTops(topsJson);
+        setKpis(kpisJson.data || kpisJson);
+        setTops(topsJson.data || topsJson);
       } catch (e) {
         if (!alive) return;
         setErr(e.message || 'No se pudieron cargar los datos');

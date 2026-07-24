@@ -2,6 +2,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { API_BASE } from '../../../config.js';
+import { fetchWithUser } from '../../../utils/user.js';
 import { KEYS, loadLocal, saveLocal } from '../../../utils/storage.js';
 
 // Validadores básicos
@@ -96,7 +97,7 @@ export default function Cliente() {
       // 1) Buscar en BD
       const qs = new URLSearchParams({ tipo_doc: tipoDoc, nro_doc: doc });
       const urlBD = `${API_BASE}/api/clientes/search?${qs.toString()}`;
-      const resBD = await fetch(urlBD, { headers: { Accept: 'application/json' } });
+      const resBD = await fetchWithUser(urlBD, { headers: { Accept: 'application/json' } });
 
       if (resBD.ok) {
         const json = await resBD.json();
@@ -115,7 +116,7 @@ export default function Cliente() {
             return;
           }
           const urlReniec = `${API_BASE}/api/reniec/dni?numero=${encodeURIComponent(doc)}`;
-          const resReniec = await fetch(urlReniec, { headers: { Accept: 'application/json' } });
+          const resReniec = await fetchWithUser(urlReniec, { headers: { Accept: 'application/json' } });
 
           if (resReniec.ok) {
             const jr = await resReniec.json();
@@ -181,7 +182,7 @@ export default function Cliente() {
     setSaving(true);
     setMsg('');
     try {
-      const res = await fetch(`${API_BASE}/api/clientes`, {
+      const res = await fetchWithUser(`${API_BASE}/api/clientes`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
         body: JSON.stringify({

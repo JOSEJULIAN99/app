@@ -1,6 +1,7 @@
   // C:\Users\Jose-Julian\Desktop\wombo\web\src\pages\envio\fase1\Agencia.jsx
   import { useEffect, useMemo, useState } from 'react';
   import { API_BASE } from '../../../config.js';
+  import { fetchWithUser } from '../../../utils/user.js';
   import { KEYS, loadLocal, saveLocal } from '../../../utils/storage.js';
   import { Link, useNavigate } from 'react-router-dom';
 
@@ -81,7 +82,7 @@
             if (nombreAgencia) qs.set('nombre', String(nombreAgencia).toUpperCase());
             qs.set('_', cacheBuster);
 
-            const res = await fetch(
+            const res = await fetchWithUser(
               `${API_BASE}/api/catalogo/agencias-shalom?${qs.toString()}`,
               {
                 headers: { Accept: 'application/json', 'Cache-Control': 'no-store' },
@@ -129,7 +130,7 @@
     (async () => {
       try {
         if (!API_BASE) throw new Error('Config API_BASE está vacío.');
-        const res = await fetch(`${API_BASE}/api/catalogo/peru-dptos`);
+        const res = await fetchWithUser(`${API_BASE}/api/catalogo/peru-dptos`);
         if (!alive) return;
         if (!res.ok) throw new Error('Error cargando departamentos');
         const json = await res.json();
@@ -161,7 +162,7 @@
       try {
         if (!API_BASE) throw new Error('Config API_BASE está vacío.');
         const qs = new URLSearchParams({ dpto: dpto });
-        const res = await fetch(`${API_BASE}/api/catalogo/peru-provs?${qs.toString()}`);
+        const res = await fetchWithUser(`${API_BASE}/api/catalogo/peru-provs?${qs.toString()}`);
         if (!alive) return;
         if (!res.ok) throw new Error('Error cargando provincias');
         const json = await res.json();
@@ -193,7 +194,7 @@
       try {
         if (!API_BASE) throw new Error('Config API_BASE está vacío.');
         const qs = new URLSearchParams({ dpto: dpto, prov: prov });
-        const res = await fetch(`${API_BASE}/api/catalogo/peru-dists?${qs.toString()}`);
+        const res = await fetchWithUser(`${API_BASE}/api/catalogo/peru-dists?${qs.toString()}`);
         if (!alive) return;
         if (!res.ok) throw new Error('Error cargando distritos');
         const json = await res.json();

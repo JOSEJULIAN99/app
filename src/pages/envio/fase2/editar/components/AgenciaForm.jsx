@@ -1,6 +1,7 @@
 // C:\Users\Jose-Julian\Desktop\wombo\web\src\pages\envio\fase2\editar\components\AgenciaForm.jsx
 import { useEffect, useMemo, useState } from 'react';
 import { API_BASE } from "../../../../../config.js";
+import { fetchWithUser } from "../../../../../utils/user.js";
 
 import { TIPOS, up, safeJson } from '../lib/formUtils.js';
 
@@ -35,7 +36,7 @@ export default function AgenciaForm({
 
     (async () => {
       try {
-        const res = await fetch(`${API_BASE}/api/catalogo/peru-distritos?${q.toString()}`, {
+        const res = await fetchWithUser(`${API_BASE}/api/catalogo/peru-distritos?${q.toString()}`, {
           headers: { Accept: 'application/json', 'Cache-Control': 'no-store' },
           signal: controller.signal,
         });
@@ -70,7 +71,7 @@ export default function AgenciaForm({
 
     (async () => {
       try {
-        const res = await fetch(`${API_BASE}/api/catalogo/agencias-shalom?${q.toString()}`, {
+        const res = await fetchWithUser(`${API_BASE}/api/catalogo/agencias-shalom?${q.toString()}`, {
           headers: { Accept: 'application/json', 'Cache-Control': 'no-store' },
           signal: controller.signal,
         });

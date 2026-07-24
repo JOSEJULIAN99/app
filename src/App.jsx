@@ -149,7 +149,14 @@ export default function App() {
             </RequireAuth>
           }
         />
-        <Route path="/envio/fase2/editar/:id" element={<EditarPedido />} />
+        <Route
+          path="/envio/fase2/editar/:id"
+          element={
+            <RequireAuth>
+              <EditarPedido />
+            </RequireAuth>
+          }
+        />
         <Route
           path="/envio/fase2/imprimir/:id"
           element={
@@ -201,11 +208,6 @@ export default function App() {
   );
   
 }
-if ('serviceWorker' in navigator) {
-  window.addEventListener('load', () => {
-    navigator.serviceWorker.register('/sw.js')
-      .then(() => console.log('✅ Service Worker registrado'))
-      .catch(err => console.error('❌ Error registrando SW', err));
-  });
-}
+// El registro del Service Worker lo maneja vite-plugin-pwa (registerType: autoUpdate).
+// Se eliminó el registro manual de /sw.js para evitar dos SW en conflicto.
 

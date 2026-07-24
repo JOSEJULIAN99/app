@@ -2,6 +2,7 @@
 import { useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { API_BASE } from '../../../config.js';
+import { fetchWithUser } from '../../../utils/user.js';
 
 // Modal genérico para pedir motivo
 function MotivoModal({ title, onClose, onConfirm }) {
@@ -57,7 +58,7 @@ export default function Embalado() {
   }
 
   async function fetchJson(url) {
-    const res = await fetch(url, { headers: { Accept: 'application/json' } });
+    const res = await fetchWithUser(url, { headers: { Accept: 'application/json' } });
     if (!res.ok) throw new Error(`GET ${url} → ${res.status}`);
     return res.json();
   }
@@ -117,7 +118,7 @@ export default function Embalado() {
     setMsg('');
     try {
       // attachActor acepta usuario en headers o body; preferimos headers
-      const res = await fetch(`${API_BASE}/api/pedidos/${id}/embalar`, {
+      const res = await fetchWithUser(`${API_BASE}/api/pedidos/${id}/embalar`, {
         method: 'POST',
         headers: identityHeaders(),
         body: JSON.stringify({ usuario: (localStorage.getItem('wombo_usuario') || 'JOSE').toUpperCase() }),
@@ -139,7 +140,7 @@ export default function Embalado() {
         usuario: (localStorage.getItem('wombo_usuario') || 'JOSE').toUpperCase(),
         motivo,
       };
-      const res = await fetch(`${API_BASE}/api/pedidos/${id}`, {
+      const res = await fetchWithUser(`${API_BASE}/api/pedidos/${id}`, {
         method: 'DELETE',
         headers: identityHeaders(),
         body: JSON.stringify(body),

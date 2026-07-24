@@ -17,10 +17,13 @@ export default function Login() {
   const [msg, setMsg] = useState('');
   const [loading, setLoading] = useState(false);
 
+  // destino según rol
+  const destinoPorRol = (rol) => (String(rol).toUpperCase() === 'ADMIN' ? '/admin' : '/envio');
+
   // si YA está logueado, no tiene sentido mostrar login
   useEffect(() => {
     if (sess?.usuario) {
-      nav('/admin', { replace: true });
+      nav(destinoPorRol(sess.rol), { replace: true });
     }
   }, [sess, nav]);
 
@@ -46,8 +49,9 @@ export default function Login() {
         username: res.usuario || u,
       });
 
-      // si vino de una ruta protegida vuelve ahí; si no, a /admin
-      nav(from, { replace: true });
+      // si vino de una ruta protegida vuelve ahí; si no, según su rol
+      const dest = from && from !== '/' ? from : destinoPorRol(res.rol);
+      nav(dest, { replace: true });
     } catch (e) {
       setMsg(e.message);
     } finally {

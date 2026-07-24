@@ -1,6 +1,7 @@
 // C:\Users\Jose-Julian\Desktop\wombo\web\src\pages\envio\fase4\Todo.jsx
 import { useEffect, useMemo, useState } from 'react';
 import { API_BASE } from '../../../config.js';
+import { fetchWithUser } from '../../../utils/user.js';
 
 const ESTADOS = ['(Todos)','REGISTRADO','EMBALADO','ENTREGADO','CANCELADO','ELIMINADO'];
 const AGENCIAS = ['(Todas)','SHALOM','OLVA','FLORES','OTRA'];
@@ -25,7 +26,7 @@ export default function Todo() {
 
 async function loadKPIs() {
   try {
-    const res = await fetch(`${API_BASE}/api/reportes/kpis`);
+    const res = await fetchWithUser(`${API_BASE}/api/reportes/kpis`);
     const json = await res.json();
     setKpis(json.data || {}); // 👈 toma el contenido interno
   } catch (e) {
@@ -35,7 +36,7 @@ async function loadKPIs() {
 
 async function loadTops() {
   try {
-    const res = await fetch(`${API_BASE}/api/reportes/tops`);
+    const res = await fetchWithUser(`${API_BASE}/api/reportes/tops`);
     const json = await res.json();
     setTops(json.data || {}); // 👈 igual
   } catch (e) {
@@ -57,7 +58,7 @@ async function load() {
     if (fFrom) qs.set('fecha_from', fFrom);
     if (fTo) qs.set('fecha_to', fTo);
 
-    const res = await fetch(`${API_BASE}/api/reportes/todo?${qs.toString()}`);
+    const res = await fetchWithUser(`${API_BASE}/api/reportes/todo?${qs.toString()}`);
     const json = await res.json();
     setRows(json.data || []);
   } catch (e) {

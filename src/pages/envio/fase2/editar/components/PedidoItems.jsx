@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { API_BASE } from "../../../../../config.js";
+import { fetchWithUser } from "../../../../../utils/user.js";
 import {
   parseTermQty,
   getNombre,
@@ -35,7 +36,7 @@ export default function PedidoItems({
     (async () => {
       try {
         const url = `${API_BASE}/api/productos?activos=true&favoritos=${favoritosOnly}`;
-        const res = await fetch(url);
+        const res = await fetchWithUser(url);
         const data = await res.json();
         const arr = Array.isArray(data)
           ? data
