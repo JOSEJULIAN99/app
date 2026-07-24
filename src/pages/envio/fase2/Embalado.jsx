@@ -106,12 +106,8 @@ export default function Embalado() {
   useEffect(() => { load(); }, []);
 
   function identityHeaders() {
-    const h = { 'Content-Type': 'application/json', Accept: 'application/json' };
-    const u = (localStorage.getItem('wombo_usuario') || '').toUpperCase();
-    const uid = localStorage.getItem('wombo_usuario_id') || '';
-    if (u) h['x-usuario'] = u;
-    if (uid) h['x-usuario-id'] = uid;
-    return h;
+    // El usuario se identifica por el token JWT; ya no se envían headers x-usuario.
+    return { 'Content-Type': 'application/json', Accept: 'application/json' };
   }
 
   async function marcarEmbalado(id) {

@@ -147,6 +147,16 @@ function FilaPedido({ p, abierto, detalle, onToggle }) {
                     ))}
                   </tbody>
                 </table>
+                {(detalle.pagos || []).length > 0 && (
+                  <div style={{ marginTop: 8 }}>
+                    <strong>Pagos</strong>
+                    <ul className="section-sub" style={{ margin: '4px 0 0', paddingLeft: 18 }}>
+                      {detalle.pagos.map((pg) => (
+                        <li key={pg.id}>{pg.tipo} · {fmtS(pg.monto)}{pg.nota ? ` · ${pg.nota}` : ''} — {new Date(pg.creado_en).toLocaleString('es-PE')}</li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
                 {(detalle.registros || []).length > 0 && (
                   <div style={{ marginTop: 8 }}>
                     <strong>Historial</strong>
