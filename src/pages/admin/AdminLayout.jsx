@@ -42,6 +42,10 @@ export default function AdminLayout() {
         <Link className={isActive('/admin/ventas-diarias') ? 'active' : ''} to="/admin/ventas-diarias">Ventas/día</Link>
         <Link className={isActive('/admin/mensual') ? 'active' : ''} to="/admin/mensual">Mensual</Link>
         <Link className={isActive('/admin/rankings') ? 'active' : ''} to="/admin/rankings">Rankings</Link>
+        <Link className={isActive('/admin/pedidos') ? 'active' : ''} to="/admin/pedidos">Pedidos/día</Link>
+        <Link className={isActive('/admin/actividad') ? 'active' : ''} to="/admin/actividad">Actividad</Link>
+        <Link className={isActive('/admin/productos') ? 'active' : ''} to="/admin/productos">Productos</Link>
+        <Link className={isActive('/admin/finanzas') ? 'active' : ''} to="/admin/finanzas">Finanzas</Link>
         <Link className={isActive('/admin/usuarios') ? 'active' : ''} to="/admin/usuarios">Usuarios</Link>
         <Link className={isActive('/admin/agencias') ? 'active' : ''} to="/admin/agencias">Agencias</Link>
       </nav>

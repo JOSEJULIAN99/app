@@ -32,6 +32,10 @@ import AdminAgencias from './pages/admin/AdminAgencias.jsx';
 import VentasDiarias from './pages/admin/VentasDiarias.jsx';
 import ResumenMensual from './pages/admin/ResumenMensual.jsx';
 import Rankings from './pages/admin/Rankings.jsx';
+import Actividad from './pages/admin/Actividad.jsx';
+import PedidosDia from './pages/admin/PedidosDia.jsx';
+import GestionProductos from './pages/admin/GestionProductos.jsx';
+import Finanzas from './pages/admin/Finanzas.jsx';
 
 import { getSession } from './utils/user.js';
 
@@ -206,6 +210,10 @@ export default function App() {
           <Route path="ventas-diarias" element={<VentasDiarias />} />
           <Route path="mensual" element={<ResumenMensual />} />
           <Route path="rankings" element={<Rankings />} />
+          <Route path="pedidos" element={<PedidosDia />} />
+          <Route path="actividad" element={<Actividad />} />
+          <Route path="productos" element={<GestionProductos />} />
+          <Route path="finanzas" element={<Finanzas />} />
           <Route path="usuarios" element={<AdminUsuarios />} />
           <Route path="agencias" element={<AdminAgencias />} />
         </Route>
